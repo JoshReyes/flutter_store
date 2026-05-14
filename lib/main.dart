@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-// import 'login_page.dart';
+import 'login_page.dart';
 
 void main() {
   runApp(const MyApp());
@@ -31,7 +31,10 @@ class MyApp extends StatelessWidget {
         // tested with just a hot reload.
         colorScheme: .fromSeed(seedColor: Colors.green),
       ),
-      home: const MyHomePage(title: 'Flutter Demo Home Page'),
+      routes: {
+        '/home': (context) => const MyHomePage(title: 'Flutter Demo Home Page'),
+      },
+      home: const LoginPage(),
     );
   }
 }

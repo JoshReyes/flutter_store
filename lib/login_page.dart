@@ -46,7 +46,7 @@ class _LoginPageState extends State<LoginPage> {
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(content: Text('Login successful!')),
         );
-        // TODO: Navigate to home page after successful login
+        Navigator.of(context).pushReplacementNamed('/home');
       }
     });
   }
