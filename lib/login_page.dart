@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'services/auth_service.dart';
+import 'services/storage_service.dart';
 
 class LoginPage extends StatefulWidget {
   const LoginPage({super.key});
@@ -50,6 +51,7 @@ class _LoginPageState extends State<LoginPage> {
       setState(() => _isLoading = false);
 
       if (token != null) {
+        await StorageService.save('access_token', token);
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(content: Text('Login successful!')),
         );
