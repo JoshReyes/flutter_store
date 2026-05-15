@@ -1,17 +1,37 @@
-# flutter_application_1
+# Flutter UI
 
-A new Flutter project.
+This UI is meant to be used with the back end repository I made at https://github.com/JoshReyes/golang_backend.
 
-## Getting Started
+This is a simple app where you can add books (providing their title and author), and see a list of all books added.
 
-This project is a starting point for a Flutter application.
+The app also features a login and user registration page.
 
-A few resources to get you started if this is your first Flutter project:
+## Using this App
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+### Prerequisites
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+- Flutter 3.41.9
+
+### Startup Instructions
+
+1. Copy the `.env.example` file into `.env`. For the sake of this demonstration, you can use the following values:
+
+```
+X-API-Key=EnKWUPUVtRSPKm0qBzfqbfXYE4lMA+ZBWlZUe13CH14=
+```
+
+2. Run `flutter pub get`
+
+3. Run `flutter run`. For me, it asks whether I want to run the app in Windows, Chrome, or Edge. I have so far only tested using Windows.
+
+## To Do / Room for Improvement
+
+- Have a less boring demo app.
+
+- Include functionality to view a specific book, including who uploaded it.
+
+- Include functionality to delete a specific book.
+
+- Force redirect to login page if user attempts to access a page without a valid token.
+
+- General cleanup of boilerplate code that came with the template.
