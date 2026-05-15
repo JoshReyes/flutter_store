@@ -1,7 +1,11 @@
 import 'package:flutter/material.dart';
-// import 'login_page.dart';
+import 'package:flutter_dotenv/flutter_dotenv.dart';
+import 'login_page.dart';
+import 'register_page.dart';
 
-void main() {
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await dotenv.load(fileName: '.env');
   runApp(const MyApp());
 }
 
@@ -31,7 +35,12 @@ class MyApp extends StatelessWidget {
         // tested with just a hot reload.
         colorScheme: .fromSeed(seedColor: Colors.green),
       ),
-      home: const MyHomePage(title: 'Flutter Demo Home Page'),
+      routes: {
+        '/home': (context) => const MyHomePage(title: 'Flutter Demo Home Page'),
+        '/register': (context) => const RegisterPage(),
+        '/login': (context) => const LoginPage(),
+      },
+      home: const LoginPage(),
     );
   }
 }

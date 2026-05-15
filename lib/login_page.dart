@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
 
+import 'services/auth_service.dart';
+import 'services/storage_service.dart';
+
 class LoginPage extends StatefulWidget {
   const LoginPage({super.key});
 
@@ -10,6 +13,7 @@ class LoginPage extends StatefulWidget {
 class _LoginPageState extends State<LoginPage> {
   final TextEditingController emailController = TextEditingController();
   final TextEditingController passwordController = TextEditingController();
+  final AuthService _authService = AuthService();
   bool _obscurePassword = true;
   bool _isLoading = false;
 
@@ -20,7 +24,7 @@ class _LoginPageState extends State<LoginPage> {
     super.dispose();
   }
 
-  void _handleLogin() {
+  Future<void> _handleLogin() async {
     final email = emailController.text.trim();
     final password = passwordController.text;
 
@@ -38,17 +42,33 @@ class _LoginPageState extends State<LoginPage> {
       return;
     }
 
-    // Simulate login process
     setState(() => _isLoading = true);
-    Future.delayed(const Duration(seconds: 2), () {
-      if (mounted) {
-        setState(() => _isLoading = false);
+
+    try {
+      final token = await _authService.login(email, password);
+      if (!mounted) return;
+
+      setState(() => _isLoading = false);
+
+      if (token != null) {
+        await StorageService.save('access_token', token);
+        await StorageService.save('username', email);
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(content: Text('Login successful!')),
         );
-        // TODO: Navigate to home page after successful login
+        Navigator.of(context).pushReplacementNamed('/home');
+      } else {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('Login failed. Please try again.')),
+        );
       }
-    });
+    } catch (error) {
+      if (!mounted) return;
+      setState(() => _isLoading = false);
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('Error during login: $error')),
+      );
+    }
   }
 
   @override
@@ -152,7 +172,7 @@ class _LoginPageState extends State<LoginPage> {
                   const Text("Don't have an account? "),
                   TextButton(
                     onPressed: () {
-                      // TODO: Navigate to sign up page
+                      Navigator.of(context).pushNamed('/register');
                     },
                     child: const Text('Sign Up'),
                   ),
