@@ -20,6 +20,10 @@ class _BooksPageState extends State<BooksPage> {
   int _offset = 0;
   static const int _limit = 10;
   String? _error;
+  String _searchTitle = '';
+  String _searchAuthor = '';
+  final TextEditingController _titleController = TextEditingController();
+  final TextEditingController _authorController = TextEditingController();
 
   @override
   void initState() {
@@ -31,6 +35,8 @@ class _BooksPageState extends State<BooksPage> {
   @override
   void dispose() {
     _scrollController.dispose();
+    _titleController.dispose();
+    _authorController.dispose();
     super.dispose();
   }
 
@@ -40,7 +46,12 @@ class _BooksPageState extends State<BooksPage> {
     setState(() => _isLoading = true);
 
     try {
-      final newBooks = await _bookService.getBooks(offset: _offset, limit: _limit);
+      final newBooks = await _bookService.getBooks(
+        offset: _offset,
+        limit: _limit,
+        title: _searchTitle.isNotEmpty ? _searchTitle : null,
+        author: _searchAuthor.isNotEmpty ? _searchAuthor : null,
+      );
       if (newBooks == null || newBooks.isEmpty) {
         _hasMore = false;
       } else {
@@ -68,14 +79,70 @@ class _BooksPageState extends State<BooksPage> {
     }
   }
 
+  void _performSearch(String title, String author) {
+    setState(() {
+      _searchTitle = title.trim();
+      _searchAuthor = author.trim();
+      _books.clear();
+      _offset = 0;
+      _hasMore = true;
+      _error = null;
+    });
+    _loadBooks();
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
         title: const Text('Welcome to the Library'),
         centerTitle: true,
+        actions: [
+          IconButton(
+            icon: const Icon(Icons.logout),
+            tooltip: 'Sign Out',
+            onPressed: _signOut,
+          ),
+        ],
       ),
-      body: _buildBody(),
+      body: Column(
+        children: [
+          Padding(
+            padding: const EdgeInsets.all(16.0),
+            child: Row(
+              children: [
+                Expanded(
+                  child: TextField(
+                    controller: _titleController,
+                    decoration: const InputDecoration(
+                      labelText: 'Search by title',
+                      border: OutlineInputBorder(),
+                    ),
+                    onSubmitted: (value) => _performSearch(value, _authorController.text),
+                  ),
+                ),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: TextField(
+                    controller: _authorController,
+                    decoration: const InputDecoration(
+                      labelText: 'Search by author',
+                      border: OutlineInputBorder(),
+                    ),
+                    onSubmitted: (value) => _performSearch(_titleController.text, value),
+                  ),
+                ),
+                const SizedBox(width: 8),
+                ElevatedButton(
+                  onPressed: () => _performSearch(_titleController.text, _authorController.text),
+                  child: const Text('Search'),
+                ),
+              ],
+            ),
+          ),
+          Expanded(child: _buildListContent()),
+        ],
+      ),
       floatingActionButton: FloatingActionButton.extended(
         onPressed: _showAddBookDialog,
         label: const Text('Add a book to the library'),
@@ -84,7 +151,7 @@ class _BooksPageState extends State<BooksPage> {
     );
   }
 
-  Widget _buildBody() {
+  Widget _buildListContent() {
     if (_error != null) {
       return Center(
         child: Text('Error: $_error'),
@@ -220,5 +287,11 @@ class _BooksPageState extends State<BooksPage> {
         const SnackBar(content: Text('Failed to add the book.')),
       );
     }
+  }
+
+  Future<void> _signOut() async {
+    await StorageService.delete('access_token');
+    if (!mounted) return;
+    Navigator.of(context).pushReplacementNamed('/login');
   }
 }

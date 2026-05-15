@@ -87,12 +87,12 @@ class _LoginPageState extends State<LoginPage> {
               const SizedBox(height: 60),
               // App Logo or Title
               Text(
-                'Welcome Back',
+                'This is a simple app listing books',
                 style: Theme.of(context).textTheme.headlineLarge,
               ),
               const SizedBox(height: 8),
               Text(
-                'Sign in to your account',
+                'Graphic design is not my passion',
                 style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                       color: Colors.grey[600],
                     ),
