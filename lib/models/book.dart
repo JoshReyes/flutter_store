@@ -1,6 +1,6 @@
 class Book {
-  final String id;
-  final String ownerId;
+  final int id;
+  final int ownerId;
   final DateTime createdAt;
   final DateTime updatedAt;
   final String title;
@@ -17,8 +17,8 @@ class Book {
 
   factory Book.fromJson(Map<String, dynamic> json) {
     return Book(
-      id: json['id'] as String,
-      ownerId: json['owner_id'] as String,
+      id: json['id'] as int,
+      ownerId: json['owner_id'] as int,
       createdAt: DateTime.parse(json['created_at'] as String),
       updatedAt: DateTime.parse(json['updated_at'] as String),
       title: json['title'] as String,

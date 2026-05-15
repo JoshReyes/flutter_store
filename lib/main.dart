@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
+import 'books_page.dart';
 import 'login_page.dart';
 import 'register_page.dart';
 
@@ -39,8 +40,10 @@ class MyApp extends StatelessWidget {
         '/home': (context) => const MyHomePage(title: 'Flutter Demo Home Page'),
         '/register': (context) => const RegisterPage(),
         '/login': (context) => const LoginPage(),
+        '/books': (context) => const BooksPage(),
       },
       home: const LoginPage(),
+      // home: const BooksPage(),
     );
   }
 }

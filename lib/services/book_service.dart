@@ -8,9 +8,10 @@ import '../models/book.dart';
 class BookService {
   final Uri _booksUri = Uri.parse('${dotenv.env['backend_url']}/books');
 
-  Future<List<Book>?> getBooks() async {
+  Future<List<Book>?> getBooks({int offset = 0, int limit = 10}) async {
+    final uri = Uri.parse('${dotenv.env['backend_url']}/books?offset=$offset&limit=$limit');
     final response = await http.get(
-      _booksUri,
+      uri,
       headers: {'Content-Type': 'application/json', 'X-API-Key': dotenv.env['X-API-Key'] ?? ''},
     );
 
