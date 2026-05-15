@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'login_page.dart';
+import 'register_page.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -36,6 +37,8 @@ class MyApp extends StatelessWidget {
       ),
       routes: {
         '/home': (context) => const MyHomePage(title: 'Flutter Demo Home Page'),
+        '/register': (context) => const RegisterPage(),
+        '/login': (context) => const LoginPage(),
       },
       home: const LoginPage(),
     );
