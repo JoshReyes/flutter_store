@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
+import 'books_page.dart';
 import 'login_page.dart';
 import 'register_page.dart';
+import 'services/storage_service.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -39,8 +41,10 @@ class MyApp extends StatelessWidget {
         '/home': (context) => const MyHomePage(title: 'Flutter Demo Home Page'),
         '/register': (context) => const RegisterPage(),
         '/login': (context) => const LoginPage(),
+        '/books': (context) => const BooksPage(),
       },
       home: const LoginPage(),
+      // home: const BooksPage(),
     );
   }
 }
@@ -95,6 +99,13 @@ class _MyHomePageState extends State<MyHomePage> {
         // Here we take the value from the MyHomePage object that was created by
         // the App.build method, and use it to set our appbar title.
         title: Text(widget.title),
+        actions: [
+          IconButton(
+            icon: const Icon(Icons.logout),
+            tooltip: 'Sign Out',
+            onPressed: _signOut,
+          ),
+        ],
       ),
       body: Center(
         // Center is a layout widget. It takes a single child and positions it
@@ -129,5 +140,11 @@ class _MyHomePageState extends State<MyHomePage> {
         child: const Icon(Icons.add),
       ),
     );
+  }
+
+  Future<void> _signOut() async {
+    await StorageService.delete('access_token');
+    if (!mounted) return;
+    Navigator.of(context).pushReplacementNamed('/login');
   }
 }
