@@ -12,12 +12,12 @@ class AuthService {
       _registerUri,
       headers: {'Content-Type': 'application/json', 'X-API-Key': dotenv.env['X-API-Key'] ?? ''},
       body: jsonEncode({
-        'email': email,
+        'username': email,
         'password': password,
       }),
     );
 
-    return response.statusCode == 200;
+    return response.statusCode == 201;
   }
 
   Future<String?> login(String email, String password) async {
@@ -25,14 +25,14 @@ class AuthService {
       _loginUri,
       headers: {'Content-Type': 'application/json', 'X-API-Key': dotenv.env['X-API-Key'] ?? ''},
       body: jsonEncode({
-        'email': email,
+        'username': email,
         'password': password,
       }),
     );
 
     if (response.statusCode == 200) {
       final data = jsonDecode(response.body);
-      return data['token'] as String?;
+      return data['data']['token'] as String?;
     }
 
     return null;

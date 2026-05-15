@@ -52,6 +52,7 @@ class _LoginPageState extends State<LoginPage> {
 
       if (token != null) {
         await StorageService.save('access_token', token);
+        await StorageService.save('username', email);
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(content: Text('Login successful!')),
         );
